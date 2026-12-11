@@ -119,7 +119,10 @@ export default function ProductDetail({ product }) {
     const skipBrandLink = (product.plainBrandLinkParagraphs || []).some((prefix) =>
       textKey.startsWith(prefix)
     );
-    const linked = linkify(text, skipBrandLink);
+    // If the product sets linkOnlyIn, auto-link only in those text blocks.
+    const linkAllowed =
+      !Array.isArray(product.linkOnlyIn) || product.linkOnlyIn.includes(textKey);
+    const linked = linkAllowed ? linkify(text, skipBrandLink) : text;
     if (!product.boldKeyword) return linked;
     if (Array.isArray(linked)) {
       return linked.flatMap((node, index) => {
@@ -129,6 +132,91 @@ export default function ProductDetail({ product }) {
     }
     return boldifyText(linked, product.boldKeyword, textKey);
   };
+
+  const renderBlock = (block, prefix) => (
+    <div key={prefix}>
+      {block.heading && (
+        <h2 className="text-2xl font-bold mb-4">{block.heading}</h2>
+      )}
+      {block.paragraphs?.map((para, pIndex) => (
+        <p key={pIndex} className="text-gray-600 leading-8 mb-4">
+          {renderText(para, `${prefix}-p-${pIndex}`)}
+        </p>
+      ))}
+      {block.items && (
+        <div className="space-y-4">
+          {block.items.map((item, iIndex) => (
+            <div key={iIndex}>
+              <h3 className="font-semibold text-lg mb-1">
+                {item.title}
+              </h3>
+              <p className="text-gray-600 leading-8">
+                {renderText(item.text, `${prefix}-item-${iIndex}`)}
+              </p>
+            </div>
+          ))}
+        </div>
+      )}
+      {block.list && (
+        <ul className="space-y-3 text-gray-600 leading-8 list-disc pl-5">
+          {block.list.map((point, lIndex) => (
+            <li key={lIndex}>{point}</li>
+          ))}
+        </ul>
+      )}
+      {block.table && (
+        <div className="overflow-x-auto rounded-xl border mt-2">
+          <table className="w-full border-collapse text-left">
+            <thead>
+              <tr className="border-b bg-gray-50">
+                {block.table.columns.map((col, cIndex) => (
+                  <th
+                    key={cIndex}
+                    className="px-6 py-3 font-semibold text-gray-900"
+                  >
+                    {col}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {block.table.rows.map((row, rIndex) => (
+                <tr key={rIndex} className="border-b last:border-b-0">
+                  {row.map((cell, cIndex) => (
+                    <td
+                      key={cIndex}
+                      className={`px-6 py-4 align-top ${
+                        cIndex === 0
+                          ? "font-semibold text-gray-900"
+                          : "text-gray-600"
+                      }`}
+                    >
+                      {cell}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+      {block.note &&
+        (Array.isArray(block.note) ? (
+          block.note.map((n, nIndex) => (
+            <p
+              key={nIndex}
+              className="text-gray-600 leading-8 mt-4"
+            >
+              {renderText(n, `${prefix}-note-${nIndex}`)}
+            </p>
+          ))
+        ) : (
+          <p className="text-gray-600 leading-8 mt-4">
+            {renderText(block.note, `${prefix}-note`)}
+          </p>
+        ))}
+    </div>
+  );
 
   const faqSchema = Array.isArray(product.faqs)
     ? {
@@ -170,7 +258,7 @@ export default function ProductDetail({ product }) {
         <div>
           {!product.hideHeading && (
             <h1 className="text-4xl font-bold mb-6">
-              {product.name}
+              {product.h1 || product.name}
             </h1>
           )}
 
@@ -250,90 +338,7 @@ export default function ProductDetail({ product }) {
 
       {Array.isArray(product.content) && (
         <div className="mx-auto max-w-7xl px-5 mt-16 space-y-10">
-          {product.content.map((block, index) => (
-            <div key={index}>
-              {block.heading && (
-                <h2 className="text-2xl font-bold mb-4">{block.heading}</h2>
-              )}
-              {block.paragraphs?.map((para, pIndex) => (
-                <p key={pIndex} className="text-gray-600 leading-8 mb-4">
-                  {renderText(para, `block-${index}-p-${pIndex}`)}
-                </p>
-              ))}
-              {block.items && (
-                <div className="space-y-4">
-                  {block.items.map((item, iIndex) => (
-                    <div key={iIndex}>
-                      <h3 className="font-semibold text-lg mb-1">
-                        {item.title}
-                      </h3>
-                      <p className="text-gray-600 leading-8">
-                        {renderText(item.text, `block-${index}-item-${iIndex}`)}
-                      </p>
-                    </div>
-                  ))}
-                </div>
-              )}
-              {block.list && (
-                <ul className="space-y-3 text-gray-600 leading-8 list-disc pl-5">
-                  {block.list.map((point, lIndex) => (
-                    <li key={lIndex}>{point}</li>
-                  ))}
-                </ul>
-              )}
-              {block.table && (
-                <div className="overflow-x-auto rounded-xl border mt-2">
-                  <table className="w-full border-collapse text-left">
-                    <thead>
-                      <tr className="border-b bg-gray-50">
-                        {block.table.columns.map((col, cIndex) => (
-                          <th
-                            key={cIndex}
-                            className="px-6 py-3 font-semibold text-gray-900"
-                          >
-                            {col}
-                          </th>
-                        ))}
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {block.table.rows.map((row, rIndex) => (
-                        <tr key={rIndex} className="border-b last:border-b-0">
-                          {row.map((cell, cIndex) => (
-                            <td
-                              key={cIndex}
-                              className={`px-6 py-4 align-top ${
-                                cIndex === 0
-                                  ? "font-semibold text-gray-900"
-                                  : "text-gray-600"
-                              }`}
-                            >
-                              {cell}
-                            </td>
-                          ))}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              )}
-              {block.note &&
-                (Array.isArray(block.note) ? (
-                  block.note.map((n, nIndex) => (
-                    <p
-                      key={nIndex}
-                      className="text-gray-600 leading-8 mt-4"
-                    >
-                      {renderText(n, `block-${index}-note-${nIndex}`)}
-                    </p>
-                  ))
-                ) : (
-                  <p className="text-gray-600 leading-8 mt-4">
-                    {renderText(block.note, `block-${index}-note`)}
-                  </p>
-                ))}
-            </div>
-          ))}
+          {product.content.map((block, index) => renderBlock(block, `block-${index}`))}
         </div>
       )}
 
@@ -366,6 +371,12 @@ export default function ProductDetail({ product }) {
               </div>
             ))}
           </div>
+        </div>
+      )}
+
+      {Array.isArray(product.afterFaqs) && (
+        <div className="mx-auto max-w-7xl px-5 mt-16 space-y-10">
+          {product.afterFaqs.map((block, index) => renderBlock(block, `after-${index}`))}
         </div>
       )}
     </section>

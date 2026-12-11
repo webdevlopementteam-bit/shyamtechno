@@ -7,20 +7,20 @@ export default function Aboutus() {
   return (
     <section className="bg-[#f7f7f7] py-16 lg:py-24">
       <div className="mx-auto px-7">
-        {/* Mobile Heading */}
-        <div>
-          <h1 className="text-base font-semibold uppercase tracking-wider text-red-600 md:hidden">
-            WHY CHOOSE SHYAM TECHNO PRINT
-          </h1>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-y-0">
+          {/* Heading — rendered once: above the image on mobile, right column on desktop */}
+          <div className="order-1 lg:order-2 lg:self-end">
+            <h1 className="text-base font-semibold uppercase tracking-wider text-red-600">
+              WHY CHOOSE SHYAM TECHNO PRINT
+            </h1>
 
-          <h2 className="mt-3 text-2xl font-bold leading-tight text-slate-800 md:hidden">
-            What Makes Shyam Techno Print Your Ideal Partner
-          </h2>
-        </div>
+            <h2 className="mt-3 text-2xl font-bold leading-tight text-slate-800">
+              What Makes Shyam Techno Print Your Ideal Partner
+            </h2>
+          </div>
 
-        <div className="grid items-center gap-10 lg:grid-cols-2">
           {/* Left Side */}
-          <div className="flex justify-center">
+          <div className="order-2 flex justify-center lg:order-1 lg:row-span-2">
             <Image
               src="/aboutimage.png"
               alt="About Shyam Techno Print"
@@ -32,16 +32,7 @@ export default function Aboutus() {
           </div>
 
           {/* Right Side */}
-          <div>
-            {/* Desktop Heading */}
-            <h1 className="hidden text-base font-semibold uppercase tracking-wider text-red-600 md:block">
-              WHY CHOOSE SHYAM TECHNO PRINT
-            </h1>
-
-            <h2 className="mt-3 hidden text-2xl font-bold leading-tight text-slate-800 md:block">
-              What Makes Shyam Techno Print Your Ideal Partner
-            </h2>
-
+          <div className="order-3 lg:self-start">
             <p className="mt-3 text-base leading-8 text-slate-600 md:text-lg">
               At <strong>SHYAM TECHNO PRINT</strong>, we pride ourselves on
               being a quality-centered organization dedicated to delivering the
