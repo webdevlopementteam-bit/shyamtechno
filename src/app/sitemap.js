@@ -5,20 +5,20 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 const STATIC_ROUTES = [
-  { path: "/", priority: 1, changeFrequency: "weekly" },
-  { path: "/about-us/", priority: 0.8, changeFrequency: "monthly" },
-  { path: "/products/", priority: 0.9, changeFrequency: "weekly" },
-  { path: "/contact-us/", priority: 0.6, changeFrequency: "monthly" },
-  { path: "/blog/", priority: 0.7, changeFrequency: "weekly" },
+  { path: "", priority: 1, changeFrequency: "daily" },
+  { path: "/about-us", priority: 0.8, changeFrequency: "daily" },
+  { path: "/products", priority: 0.9, changeFrequency: "daily" },
+  { path: "/contact-us", priority: 0.6, changeFrequency: "daily" },
+  { path: "/blog", priority: 0.7, changeFrequency: "daily" },
 ];
 
 const STANDALONE_PAGES = [
-  "/grocery-paper-bag-making-machine/",
-  "/paper-bag-making-machines/",
-  "/non-woven-bag-making-machine-rajasthan/",
-  "/butter-paper-sheet-cutting-machine-mumbai/",
-  "/multi-colour-flexographic-printing-machine/",
-  "/automatic-offset-printing-machine/",
+  "/grocery-paper-bag-making-machine",
+  "/paper-bag-making-machines",
+  "/non-woven-bag-making-machine-rajasthan",
+  "/butter-paper-sheet-cutting-machine-mumbai",
+  "/multi-colour-flexographic-printing-machine",
+  "/automatic-offset-printing-machine",
 ];
 
 export default function sitemap() {
@@ -27,28 +27,28 @@ export default function sitemap() {
   const staticEntries = STATIC_ROUTES.map((route) => ({
     url: `${SITE_URL}${route.path}`,
     lastModified: now,
-    changeFrequency: route.changeFrequency,
+    changeFrequency: "daily",
     priority: route.priority,
   }));
 
   const productEntries = products.map((product) => ({
-    url: `${SITE_URL}/${product.slug}/`,
+    url: `${SITE_URL}/${product.slug}`,
     lastModified: now,
-    changeFrequency: "monthly",
+    changeFrequency: "daily",
     priority: 0.8,
   }));
 
   const standaloneEntries = STANDALONE_PAGES.map((path) => ({
     url: `${SITE_URL}${path}`,
     lastModified: now,
-    changeFrequency: "monthly",
+    changeFrequency: "daily",
     priority: 0.7,
   }));
 
   const blogEntries = blogPosts.map((post) => ({
-    url: `${SITE_URL}/${post.slug}/`,
+    url: `${SITE_URL}/${post.slug}`,
     lastModified: now,
-    changeFrequency: "monthly",
+    changeFrequency: "daily",
     priority: 0.6,
   }));
 

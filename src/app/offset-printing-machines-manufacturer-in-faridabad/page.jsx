@@ -82,7 +82,7 @@ export const metadata = {
   ],
   alternates: {
     canonical:
-      "https://www.shyamtechnoprint.co.in/offset-printing-machines-manufacturer-in-faridabad/",
+      "https://www.shyamtechnoprint.co.in/offset-printing-machines-manufacturer-in-faridabad",
   },
 };
 

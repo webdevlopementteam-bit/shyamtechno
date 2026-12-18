@@ -68,7 +68,7 @@ export const metadata = {
   keywords: ["Tissue Paper Making Machines"],
   alternates: {
     canonical:
-      "https://www.shyamtechnoprint.co.in/tissue-paper-making-machines-complete-guide/",
+      "https://www.shyamtechnoprint.co.in/tissue-paper-making-machines-complete-guide",
   },
 };
 

@@ -86,7 +86,7 @@ export const metadata = {
   keywords: ["Paper Bag Manufacturing Business", "Paper Bag Making Machine"],
   alternates: {
     canonical:
-      "https://www.shyamtechnoprint.co.in/how-to-start-paper-bag-manufacturing-business-in-india/",
+      "https://www.shyamtechnoprint.co.in/how-to-start-paper-bag-manufacturing-business-in-india",
   },
 };
 

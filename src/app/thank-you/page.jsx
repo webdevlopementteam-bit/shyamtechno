@@ -5,7 +5,7 @@ export const metadata = {
   title: "Thank You - Shyam Techno Print",
   description: "Thank you for contacting Shyam Techno Print. Our team will get back to you shortly.",
   robots: { index: false, follow: true },
-  alternates: { canonical: "/thank-you/" },
+  alternates: { canonical: "/thank-you" },
 };
 
 export default function ThankYouPage() {

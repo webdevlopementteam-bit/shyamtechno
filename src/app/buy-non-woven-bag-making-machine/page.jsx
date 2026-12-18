@@ -88,7 +88,7 @@ export const metadata = {
   ],
   alternates: {
     canonical:
-      "https://www.shyamtechnoprint.co.in/buy-non-woven-bag-making-machine/",
+      "https://www.shyamtechnoprint.co.in/buy-non-woven-bag-making-machine",
   },
 };
 
